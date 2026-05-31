@@ -7,6 +7,7 @@
   --sage: #587466;
   --sage-dark: #2f5147;
   --clay: #b7674c;
+  --rust: #b7674c;
   --teal: #2d7478;
   --gold: #d7aa55;
   --rose: #f5e6dc;
@@ -2358,5 +2359,468 @@ dd {
 
   .east-country-card.active-country {
     grid-column: span 2;
+  }
+}
+
+@media (max-width: 719px) {
+  html {
+    scroll-padding-top: 132px;
+  }
+
+  body {
+    background: #f8f1e5;
+  }
+
+  .site-header,
+  .zuri-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    align-items: center;
+    padding: 10px 14px 12px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand strong {
+    font-size: 0.98rem;
+  }
+
+  .brand small {
+    max-width: 135px;
+    overflow: hidden;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: end;
+    gap: 6px;
+  }
+
+  .login-link,
+  .partner-nav-cta {
+    min-height: 34px;
+    padding-inline: 10px;
+    font-size: 0.78rem;
+  }
+
+  .partner-nav-cta {
+    gap: 6px;
+    max-width: 164px;
+    white-space: nowrap;
+  }
+
+  .partner-nav-cta span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .partner-nav-cta span:last-child,
+  .nav-links .partner-nav-cta span:last-child {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+
+  .zuri-topbar .nav-links,
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    width: calc(100vw - 28px);
+    margin: 0;
+    padding: 3px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(229, 222, 209, 0.8);
+    border-radius: 999px;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    min-height: 30px;
+    flex: 0 0 auto;
+    padding: 0 10px;
+    font-size: 0.76rem;
+    font-weight: 850;
+    white-space: nowrap;
+  }
+
+  .east-hero,
+  .partner-hero,
+  .country-hero,
+  .coming-country-hero,
+  .login-page,
+  .gateway-hero,
+  .path-page,
+  .partners-page {
+    min-height: auto;
+  }
+
+  .east-hero {
+    padding: 54px 16px 58px;
+  }
+
+  .east-hero h1,
+  .partner-hero h1,
+  .country-hero h1,
+  .gateway-hero h1,
+  .path-page h1,
+  .partners-page h1 {
+    font-size: 2.78rem;
+    line-height: 1;
+  }
+
+  .hero-text,
+  .east-hero .hero-text,
+  .partner-hero .hero-text,
+  .country-hero .hero-text {
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .eyebrow,
+  .section-kicker {
+    margin-bottom: 10px;
+    font-size: 0.7rem;
+  }
+
+  .pill-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .pill-button {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 0.86rem;
+  }
+
+  .east-country-section,
+  .east-about-section,
+  .country-value-section,
+  .country-choice-section,
+  .country-city-section,
+  .partner-money-section,
+  .partner-market-section,
+  .partner-flow-section,
+  .paywall-section,
+  .intake-section,
+  .destinations-section,
+  .city-section,
+  .kigali-section,
+  .planner-section,
+  .trust-section {
+    padding: 38px 16px;
+  }
+
+  .section-heading {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .section-heading h2,
+  .city-intro h2,
+  .kigali-card h2,
+  .planner-section h2,
+  .partners-section h2,
+  .partner-money-section h2,
+  .partner-market-section h2,
+  .partner-flow-section h2,
+  .paywall-section h2 {
+    font-size: 2rem;
+    line-height: 1.08;
+  }
+
+  .section-heading p,
+  .city-intro p,
+  .kigali-card p,
+  .concierge-card p,
+  .concierge-hero p,
+  .partners-section p,
+  .trust-grid p,
+  .panel-heading p,
+  .result-count {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .east-country-grid,
+  .destination-grid,
+  .path-grid,
+  .money-grid,
+  .partner-market-grid,
+  .flow-grid,
+  .paywall-grid,
+  .value-card-grid,
+  .trust-grid,
+  .listing-grid {
+    gap: 12px;
+  }
+
+  .east-country-card {
+    min-height: 214px;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(31, 37, 35, 0.12);
+  }
+
+  .country-card-overlay {
+    gap: 7px;
+    padding: 18px;
+  }
+
+  .country-card-overlay strong {
+    font-size: 2.15rem;
+  }
+
+  .country-card-overlay > span:last-child {
+    max-width: 260px;
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .country-badge,
+  .destination-status,
+  .paywall-badge {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+  }
+
+  .country-hero,
+  .coming-country-hero {
+    min-height: 560px;
+  }
+
+  .country-hero-overlay {
+    min-height: 560px;
+    padding: 42px 16px;
+    align-content: end;
+  }
+
+  .country-hero .pill-actions,
+  .partner-hero .pill-actions {
+    justify-content: flex-start;
+  }
+
+  .breadcrumb {
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+  }
+
+  .destination-card,
+  .choice-card,
+  .value-card-grid article,
+  .money-grid article,
+  .flow-grid article,
+  .paywall-grid article,
+  .partner-form,
+  .planner-form,
+  .itinerary-output,
+  .trust-grid article,
+  .category-panel,
+  .experience-controls,
+  .kigali-card,
+  .login-card {
+    border-radius: 12px;
+  }
+
+  .destination-card,
+  .value-card-grid article,
+  .money-grid article,
+  .flow-grid article,
+  .paywall-grid article,
+  .trust-grid article {
+    padding: 18px;
+  }
+
+  .destination-card h3,
+  .choice-card h3,
+  .partner-region-card h3,
+  .money-grid h3,
+  .partner-service-card h3,
+  .flow-grid strong,
+  .paywall-grid h3 {
+    font-size: 1.38rem;
+    line-height: 1.12;
+  }
+
+  .partner-hero {
+    gap: 22px;
+    padding: 46px 16px 38px;
+  }
+
+  .partner-hero-photo {
+    min-height: 225px;
+    border-radius: 14px;
+  }
+
+  .partner-hero-photo figcaption {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .partner-earn-strip {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .partner-service-card {
+    border-radius: 14px;
+  }
+
+  .partner-service-card img,
+  .listing-photo {
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .partner-service-card div,
+  .card-body {
+    padding: 16px;
+  }
+
+  .filters,
+  .planner-form {
+    padding: 14px;
+  }
+
+  .category-chips,
+  .active-filters,
+  .tag-row,
+  .map-actions,
+  .card-footer,
+  .card-cta {
+    gap: 7px;
+  }
+
+  .category-chip,
+  .filter-pill,
+  .tag,
+  .map-actions a {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .listing-card {
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(31, 37, 35, 0.08);
+  }
+
+  .listing-card h3 {
+    font-size: 1.22rem;
+  }
+
+  .listing-card p {
+    font-size: 0.94rem;
+  }
+
+  .card-location {
+    border-radius: 10px;
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .map-actions {
+    padding: 0 16px 16px;
+  }
+
+  select,
+  input,
+  textarea {
+    min-height: 44px;
+    border-radius: 10px;
+  }
+
+  .concierge-hero {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .concierge-hero .button.primary,
+  .planner-form .button,
+  .filters .button {
+    width: 100%;
+  }
+
+  .itinerary-output {
+    padding: 18px;
+  }
+
+  .itinerary-output h3 {
+    font-size: 1.45rem;
+  }
+
+  .detail-card {
+    width: 100%;
+    padding: 20px 16px 28px;
+  }
+
+  .detail-card h2 {
+    margin-top: 28px;
+    font-size: 2rem;
+  }
+
+  .site-footer {
+    gap: 16px;
+    padding: 26px 16px;
+  }
+
+  .site-footer nav {
+    gap: 8px;
+  }
+
+  .site-footer a {
+    min-height: 32px;
+    padding: 0 9px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .east-hero h1,
+  .partner-hero h1,
+  .country-hero h1,
+  .gateway-hero h1,
+  .path-page h1,
+  .partners-page h1 {
+    font-size: 2.36rem;
+  }
+
+  .partner-nav-cta {
+    max-width: 138px;
+  }
+
+  .login-link {
+    display: none;
   }
 }

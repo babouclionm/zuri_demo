@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ZURI | Rwamagana City Experience Prototype</title>
     <meta name="description" content="ZURI makes Rwamagana easier to experience with curated local recommendations and concierge-style guidance.">
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=eastafrica1">
   </head>
-  <body data-city="Rwamagana">
-    <header class="site-header">
+  <body data-city="Rwamagana" data-country="Rwanda">
+    <header class="site-header zuri-topbar">
       <a class="brand" href="../index.html" aria-label="ZURI home">
         <span class="brand-mark">Z</span>
         <span>
@@ -17,10 +17,15 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="../index.html">Home</a>
-        <a href="../countries/rwanda.html">Rwanda</a>
-        <a href="../partners.html#partner-intake">Partner Access</a>
+        <a href="../countries/rwanda.html#cities">For Guests</a>
+        <a href="../partners.html#zuri-partners">For ZURI Partners</a>
+        <a href="../index.html#about">About us</a>
+        <a href="../index.html#resources">Resources</a>
       </nav>
+      <div class="nav-actions">
+        <a class="login-link" href="../login.html">Log in</a>
+        <a class="partner-nav-cta" href="../partners.html"><span>Become a ZURI Partner</span><span aria-hidden="true">→</span></a>
+      </div>
     </header>
 
     <main id="top">
@@ -104,7 +109,7 @@
               <span>Search</span>
               <input id="search-input" type="search" placeholder="Try lake, market, driver, food">
             </label>
-            <button class="button ghost" type="button" id="clear-filters">Clear filters</button>
+            <button class="button subtle" type="button" id="clear-filters">Clear filters</button>
           </form>
 
           <div id="active-filters" class="active-filters" aria-live="polite"></div>
@@ -192,8 +197,8 @@
             <p>Recommendations are organized around city context, not endless search results.</p>
           </article>
           <article>
-            <h3>Verified partners</h3>
-            <p>Future Rwamagana partners would need review before any live recommendation or booking path.</p>
+            <h3>Verified ZURI Partners</h3>
+            <p>Future Rwamagana ZURI Partners would need review before any live recommendation or booking path.</p>
           </article>
           <article>
             <h3>Concierge-style support</h3>
@@ -254,7 +259,7 @@
       </nav>
     </footer>
 
-    <script src="../data.js?v=maps2"></script>
-    <script src="../script.js?v=maps2"></script>
+    <script src="../data.js?v=eastafrica1"></script>
+    <script src="../script.js?v=eastafrica1"></script>
   </body>
 </html>

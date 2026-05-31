@@ -1,5 +1,5 @@
 const state = {
-  city: document.body.dataset.city || "Omaha",
+  city: document.body.dataset.city || "Kigali",
   area: "",
   category: "",
   mood: "",
@@ -75,33 +75,11 @@ const categoryImages = {
 };
 
 const cityImages = {
-  Omaha: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Omaha_skyline_2010.jpg/960px-Omaha_skyline_2010.jpg",
-  Lincoln: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Skyline_of_Downtown_Lincoln,_Nebraska,_USA_(2024).jpg?width=900",
   Kigali: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Kigali_skyline.jpg/900px-Kigali_skyline.jpg",
   Rwamagana: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lake_muhazi.jpg?width=900"
 };
 
 const locationOverrides = {
-  "old-market-walk": { label: "Old Market, Omaha", query: "Old Market Omaha NE" },
-  "block-16-lunch": { label: "Block 16, Omaha", query: "Block 16 Omaha NE" },
-  "archetype-blackstone": { label: "Archetype Coffee Blackstone, Omaha", query: "Archetype Coffee Blackstone Omaha NE" },
-  "mula-blackstone": { label: "Mula Mexican Kitchen & Tequileria, Omaha", query: "Mula Omaha Blackstone NE" },
-  "benson-night-out": { label: "Benson Creative District, Omaha", query: "Benson Creative District Omaha NE" },
-  "joslyn-arts": { label: "Joslyn Art Museum, Omaha", query: "Joslyn Art Museum Omaha NE" },
-  "durham-museum": { label: "The Durham Museum, Omaha", query: "The Durham Museum Omaha NE" },
-  "gene-leahy-mall": { label: "Gene Leahy Mall, Omaha", query: "Gene Leahy Mall Omaha NE" },
-  "lauritzen-gardens": { label: "Lauritzen Gardens, Omaha", query: "Lauritzen Gardens Omaha NE" },
-  "hollywood-candy": { label: "Hollywood Candy, Omaha", query: "Hollywood Candy Omaha NE" },
-  "fontenelle-forest": { label: "Fontenelle Forest, Bellevue", query: "Fontenelle Forest Bellevue NE" },
-  "salt-and-spa": { label: "Midtown Omaha wellness area", query: "Midtown Omaha wellness spa" },
-  "kimpton-cottonwood": { label: "Kimpton Cottonwood Hotel, Omaha", query: "Kimpton Cottonwood Hotel Omaha NE" },
-  "orbt-downtown": { label: "ORBT Downtown Omaha stop area", query: "ORBT Downtown Omaha NE" },
-  "steelhouse-show": { label: "Steelhouse Omaha", query: "Steelhouse Omaha NE" },
-  "zoo-family-day": { label: "Omaha Henry Doorly Zoo and Aquarium", query: "Omaha Henry Doorly Zoo and Aquarium" },
-  "via-farinas-date": { label: "Via Farina, Omaha", query: "Via Farina Omaha NE" },
-  "inner-rail-aksarben": { label: "Inner Rail Food Hall, Omaha", query: "Inner Rail Food Hall Omaha NE" },
-  "dundee-shopping": { label: "Dundee neighborhood, Omaha", query: "Dundee Omaha NE" },
-  "ask-zuri-custom": { label: "Downtown Omaha", query: "Downtown Omaha NE" },
   "kigali-city-first-timer": { label: "Kigali city center", query: "Kigali city center Rwanda" },
   "kimironko-market-browse": { label: "Kimironko Market, Kigali", query: "Kimironko Market Kigali Rwanda" },
   "kigali-genocide-memorial": { label: "Kigali Genocide Memorial", query: "Kigali Genocide Memorial Rwanda" },
@@ -113,7 +91,11 @@ const locationOverrides = {
 };
 
 function currentCityName() {
-  return state.city || document.body.dataset.city || "Omaha";
+  return state.city || document.body.dataset.city || "Kigali";
+}
+
+function currentMarketName() {
+  return document.body.dataset.country || "";
 }
 
 function cityListings(city = currentCityName()) {
@@ -465,16 +447,6 @@ function movementNote(transport, area) {
     driving: "Driving gives you the most flexible version of this plan. Build in a few minutes for parking, pickup coordination, and event traffic."
   };
 
-  if (city === "Omaha") {
-    notes.transit = "Check live ORBT or bus timing before you commit; the prototype favors stops that can be connected simply but does not read live schedules.";
-  }
-
-  if (city === "Lincoln") {
-    notes.rideshare = "Use short rideshares between Haymarket, downtown, campus, and outdoor stops so the plan stays relaxed and weather-proof.";
-    notes.transit = "Check live Lincoln transit timing before you commit; the prototype does not read bus schedules or event detours.";
-    notes.driving = "Driving gives you the most flexible Lincoln version. Build in a few minutes for parking near downtown, campus, or event areas.";
-  }
-
   if (rwandaCities.includes(city)) {
     notes.walking = `This is planned as a tight route${areaPhrase}. ${city} can involve hills, heat, or spread-out stops, so use trusted driver support when needed.`;
     notes.rideshare = "Use short rides or trusted driver support between areas so the plan stays relaxed and weather-proof.";
@@ -553,7 +525,7 @@ function renderItinerary(event) {
 
 function bindEvents() {
   if (elements.cityFilter) elements.cityFilter.addEventListener("change", (event) => {
-    state.city = event.target.value || document.body.dataset.city || "Omaha";
+    state.city = event.target.value || document.body.dataset.city || "Kigali";
     state.area = "";
     if (elements.areaFilter) addOptions(elements.areaFilter, areasForCity(), "All areas");
     if (elements.plannerArea) addOptions(elements.plannerArea, areasForCity(), "Any area");
@@ -614,7 +586,10 @@ function init() {
     return;
   }
 
-  const activeCities = ZURI_DATA.cities.filter((city) => city.isActive);
+  const market = currentMarketName();
+  const activeCities = ZURI_DATA.cities.filter((city) => {
+    return city.isActive && (!market || city.country === market);
+  });
   addOptions(elements.cityFilter, activeCities, "Choose a city", currentCityName());
   addOptions(elements.areaFilter, areasForCity(), "All areas");
   addOptions(elements.categoryFilter, ZURI_DATA.categories, "All categories");

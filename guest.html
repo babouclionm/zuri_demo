@@ -3,53 +3,47 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ZURI | Guest Path</title>
-    <meta name="description" content="Choose where you are going with ZURI.">
-    <link rel="stylesheet" href="styles.css">
+    <title>ZURI | For Guests</title>
+    <meta name="description" content="Choose an East African ZURI market as a guest.">
+    <link rel="stylesheet" href="styles.css?v=eastafrica1">
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header zuri-topbar">
       <a class="brand" href="index.html" aria-label="ZURI home">
         <span class="brand-mark">Z</span>
-        <span><strong>ZURI</strong><small>Guest path</small></span>
+        <span><strong>ZURI</strong><small>For Guests</small></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="partners.html#partner-intake">Partner Access</a>
+        <a href="index.html#guests">For Guests</a>
+        <a href="partners.html#zuri-partners">For ZURI Partners</a>
+        <a href="index.html#about">About us</a>
+        <a href="index.html#resources">Resources</a>
       </nav>
+      <div class="nav-actions">
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="partner-nav-cta" href="partners.html"><span>Become a ZURI Partner</span><span aria-hidden="true">→</span></a>
+      </div>
     </header>
 
     <main>
-      <section class="path-page" aria-labelledby="guest-title">
-        <p class="eyebrow">Guest → Country → City → Category → Experience</p>
-        <h1 id="guest-title">Where are you going?</h1>
-        <p class="hero-text">Choose a country first. Omaha, Lincoln, Kigali, and Rwamagana are active prototype markets with city pages, curated listings, and Ask ZURI planning.</p>
-        <div class="destination-grid path-grid">
-          <a class="destination-card active-destination" href="countries/us.html">
-            <div class="destination-status">Active</div>
-            <h2>United States</h2>
-            <p>Start with Omaha or Lincoln, then choose a category and curated local experience.</p>
-            <div class="pathway"><span>United States</span><span>Omaha / Lincoln</span><span>Experience</span></div>
-          </a>
-          <a class="destination-card active-destination" href="countries/rwanda.html">
-            <div class="destination-status">Active prototype</div>
-            <h2>Rwanda</h2>
-            <p>Explore Kigali or Rwamagana as prototype cities with categories, curated experiences, and concierge-style planning.</p>
-            <div class="pathway"><span>Rwanda</span><span>Kigali / Rwamagana</span><span>Experience</span></div>
+      <section class="market-gateway" aria-labelledby="guest-title">
+        <div class="market-copy">
+          <p class="eyebrow">For Guests</p>
+          <h1 id="guest-title">Choose your East Africa market.</h1>
+          <p class="hero-text">Start with a country, then choose a city and let ZURI help shape local experiences into a simple plan.</p>
+        </div>
+        <div class="market-card-grid">
+          <a class="market-card" href="countries/rwanda.html">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lake_muhazi.jpg?width=1200" alt="Lake Muhazi in Rwanda">
+            <span class="market-card-overlay">
+              <span class="destination-status">Active</span>
+              <span class="market-card-title">Rwanda</span>
+              <span class="market-card-copy">Kigali · Rwamagana</span>
+              <span class="button primary">Enter ZURI Rwanda</span>
+            </span>
           </a>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div><strong>ZURI</strong><span>ZURI makes cities easier to experience.</span></div>
-      <nav aria-label="Footer navigation">
-        <a href="guest.html">Explore</a>
-        <a href="cities/omaha.html#ask">Ask ZURI</a>
-        <a href="partners.html">Partners</a>
-        <a href="cities/kigali.html">Kigali</a>
-        <a href="cities/rwamagana.html">Rwamagana</a>
-      </nav>
-    </footer>
   </body>
 </html>

@@ -1,602 +1,110 @@
-const state = {
-  city: document.body.dataset.city || "Kigali",
-  area: "",
-  category: "",
-  mood: "",
-  search: ""
-};
-
-const elements = {
-  cityFilter: document.querySelector("#city-filter"),
-  areaFilter: document.querySelector("#area-filter"),
-  categoryFilter: document.querySelector("#category-filter"),
-  moodFilter: document.querySelector("#mood-filter"),
-  searchInput: document.querySelector("#search-input"),
-  clearFilters: document.querySelector("#clear-filters"),
-  resultCount: document.querySelector("#result-count"),
-  activeFilters: document.querySelector("#active-filters"),
-  categoryChips: document.querySelector("#category-chips"),
-  listingGrid: document.querySelector("#listing-grid"),
-  emptyState: document.querySelector("#empty-state"),
-  detailPanel: document.querySelector("#detail-panel"),
-  detailMeta: document.querySelector("#detail-meta"),
-  detailTitle: document.querySelector("#detail-title"),
-  detailDescription: document.querySelector("#detail-description"),
-  detailBestFor: document.querySelector("#detail-best-for"),
-  detailDuration: document.querySelector("#detail-duration"),
-  detailPrice: document.querySelector("#detail-price"),
-  detailTrust: document.querySelector("#detail-trust"),
-  detailTags: document.querySelector("#detail-tags"),
-  detailWhy: document.querySelector("#detail-why"),
-  detailCta: document.querySelector("#detail-cta"),
-  plannerForm: document.querySelector("#planner-form"),
-  plannerMood: document.querySelector("#planner-mood"),
-  plannerBudget: document.querySelector("#planner-budget"),
-  plannerTime: document.querySelector("#planner-time"),
-  plannerTransport: document.querySelector("#planner-transport"),
-  plannerArea: document.querySelector("#planner-area"),
-  plannerNote: document.querySelector("#planner-note"),
-  itineraryOutput: document.querySelector("#itinerary-output"),
-  partnerForm: document.querySelector("#partner-form"),
-  partnerSuccess: document.querySelector("#partner-success")
-};
-
-const experienceCategories = [
-  "Food",
-  "Coffee",
-  "Nightlife",
-  "Culture",
-  "Tours",
-  "Outdoor/Nature",
-  "Shopping",
-  "Hotels",
-  "Transportation",
-  "Wellness",
-  "Events",
-  "Family Friendly",
-  "Date Night"
-];
-
-const categoryImages = {
-  Food: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
-  Coffee: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-  Nightlife: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
-  Culture: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80",
-  Tours: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-  "Outdoor/Nature": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
-  Shopping: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80",
-  Hotels: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-  Transportation: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80",
-  Wellness: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
-  Events: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
-  "Family Friendly": "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80",
-  "Date Night": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
-  "Ask ZURI": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
-};
-
-const cityImages = {
-  Kigali: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Kigali_skyline.jpg/900px-Kigali_skyline.jpg",
-  Rwamagana: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lake_muhazi.jpg?width=900"
-};
-
-const locationOverrides = {
-  "kigali-city-first-timer": { label: "Kigali city center", query: "Kigali city center Rwanda" },
-  "kimironko-market-browse": { label: "Kimironko Market, Kigali", query: "Kimironko Market Kigali Rwanda" },
-  "kigali-genocide-memorial": { label: "Kigali Genocide Memorial", query: "Kigali Genocide Memorial Rwanda" },
-  "nyamirambo-walk": { label: "Nyamirambo, Kigali", query: "Nyamirambo Kigali Rwanda" },
-  "question-coffee-stop": { label: "Question Coffee, Kigali", query: "Question Coffee Kigali Rwanda" },
-  "inema-arts-center": { label: "Inema Arts Center, Kigali", query: "Inema Arts Center Kigali Rwanda" },
-  "lake-muhazi-easy-day-plan": { label: "Lake Muhazi, Rwanda", query: "Lake Muhazi Rwanda" },
-  "akagera-gateway-transport-support": { label: "Akagera National Park gateway route", query: "Akagera National Park Rwanda" }
-};
-
-function currentCityName() {
-  return state.city || document.body.dataset.city || "Kigali";
+const paths = {
+  heart:'M20.5 5.5a5.4 5.4 0 0 0-7.7 0L12 6.3l-.8-.8a5.4 5.4 0 0 0-7.7 7.7L12 21l8.5-7.8a5.4 5.4 0 0 0 0-7.7Z',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m4 0h2M7 17h2',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  down:'M6 9l6 6 6-6',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6',
+  All:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  Nature:'M2 20 10 5l5 9 3-5 5 11ZM7 11l3 2 3-2',
+  'Food & drink':'M3 3v6q3 5 6 0V3M6 3v18M19 21V3q-5 3-5 11h5',
+  Culture:'M2 8l10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20',
+  Markets:'M3 8h18l-1 13H4ZM8 10V6a4 4 0 0 1 8 0v4',
+  Walks:'M16 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-4 5-1 4 5h4m-8-5-2 7 5 3 1 5M9 17l-4 5',
+  close:'M5 5l14 14M19 5 5 19'
 }
-
-function currentMarketName() {
-  return document.body.dataset.country || "";
+const icon=(key,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`
+const $=s=>document.querySelector(s)
+document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon,i.dataset.icon==='down'?15:20))
+const dialog=$('dialog'), grid=$('#grid'), query=$('#query'), city=$('#city')
+const categories=['All','Nature','Food & drink','Culture','Markets','Walks']
+let page='Explore', category='All'
+function read(key){
+  try{return JSON.parse(localStorage.getItem('zuri:'+key)||'[]').filter(id=>places.some(p=>p.id===id))}
+  catch{return []}
 }
-
-function cityListings(city = currentCityName()) {
-  if (typeof ZURI_DATA === "undefined") {
-    return [];
+const saved=read('saved'), day=read('day')
+function persist(){
+  try{localStorage.setItem('zuri:saved',JSON.stringify(saved));localStorage.setItem('zuri:day',JSON.stringify(day))}
+  catch{$('#results').textContent='Changes will last until you close this page.'}
+}
+function toggle(list,id){
+  if(list.includes(id))list.splice(list.indexOf(id),1)
+  else list.push(id)
+}
+const time=m=>[m>=60?Math.floor(m/60)+' hr':'',m%60?m%60+' min':''].filter(Boolean).join(' ')
+const meta=p=>`<span class="meta">${icon('pin',15)}${p.city} <b>·</b> ${p.category} <b>·</b> ${time(p.minutes)}</span>`
+function render(){
+  const exploring=page==='Explore'
+  $('#hero').hidden=$('#categories').hidden=!exploring
+  $('#bar').hidden=exploring
+  $('#heading').textContent=page
+  $('#generate').hidden=page!=='My day'
+  document.querySelectorAll('nav button').forEach(b=>{
+    if(b.dataset.page===page)b.setAttribute('aria-current','page')
+    else b.removeAttribute('aria-current')
+  })
+  document.querySelectorAll('#categories button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category))
+  const term=query.value.trim().toLowerCase()
+  const list=exploring?places.filter(p=>(!city.value||city.value===p.city)&&(category==='All'||category===p.category)&&
+    [p.name,p.city,p.category,p.description].join(' ').toLowerCase().includes(term)):
+    (page==='Saved'?saved:day).map(id=>places.find(p=>p.id===id))
+  let message=''
+  if(!list.length)message=exploring?'No matches. <button id="reset">Clear filters</button>':
+    page==='Saved'?'Tap a heart to save a place. <button id="reset">Explore</button>':'Add a place or choose Plan a day for a suggested route. <button id="reset">Explore</button>'
+  else if(page==='My day')message=time(list.reduce((sum,p)=>sum+p.minutes,0))+' of visits, plus travel time. <button id="clear">Clear day</button>'
+  else if(exploring&&(term||city.value||category!=='All'))message=list.length+' '+(list.length===1?'place':'places')+' <button id="reset">Clear filters</button>'
+  $('#results').innerHTML=message
+  grid.innerHTML=list.map((p,i)=>`<article>
+    <button class="open" data-open="${p.id}"><span class="photo"><img src="images/${p.id}.webp" alt="" loading="${i<3?'eager':'lazy'}"></span>
+    <span class="name">${page==='My day'?i+1+'. ':''}${p.name}</span>${meta(p)}</button>
+    <button class="round" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart',21)}</button>
+    </article>`).join('')
+}
+function navigate(target){
+  page=target;render();window.scrollTo(0,0)
+}
+const closeButton=`<button class="round" aria-label="Close" data-close>${icon('close')}</button>`
+function details(p){
+  const location=encodeURIComponent(p.map+(p.map.includes(p.city)?'':', '+p.city)+', Rwanda')
+  dialog.innerHTML=`<img alt="" src="images/${p.id}.webp">${closeButton}<div class="body">
+    <h2 id="title">${p.name}</h2>${meta(p)}<p>${p.description}</p>
+    <div class="actions"><button class="primary" data-day="${p.id}">${day.includes(p.id)?'Remove from my day':'Add to my day'}</button>
+    <button class="secondary" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}${saved.includes(p.id)?'Saved':'Save'}</button></div>
+    <div class="maps"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${location}">Google Maps ↗</a>
+    <a target="_blank" rel="noopener" href="https://maps.apple.com/?q=${location}">Apple Maps ↗</a></div></div>`
+  if(!dialog.open)dialog.showModal()
+}
+function plan(){
+  dialog.innerHTML=`<div class="body">${closeButton}<h2 id="title">Plan a day</h2>
+    <p>Pick a three-stop route.${day.length?' This will replace your current day.':''}</p>
+    <select id="route" aria-label="Route"><option>Kigali · Coffee, crafts and sunset</option><option>Kigali · A morning outdoors</option><option>Rwamagana · Market, lunch and lake</option></select>
+    <button class="primary" id="apply">Use this route</button></div>`
+  $('#route').selectedIndex=city.value==='Rwamagana'?2:0
+  dialog.showModal()
+}
+$('#categories').innerHTML=categories.map(c=>`<button data-category="${c}">${icon(c)}${c}</button>`).join('')
+query.oninput=city.onchange=render
+$('#search').onsubmit=e=>{e.preventDefault();query.blur();render();$('#categories').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{
+  if(e.target===dialog){dialog.close();return}
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if(d.page)navigate(d.page)
+  if(d.category){category=d.category;render()}
+  if(d.open)details(places.find(p=>p.id===d.open))
+  if(d.close!==undefined)dialog.close()
+  if(d.save){
+    toggle(saved,d.save);render();persist()
+    if(dialog.open){details(places.find(p=>p.id===d.save));dialog.querySelector('[data-save]').focus()}
+    else grid.querySelector('[data-save="'+d.save+'"]')?.focus({preventScroll:true})
   }
-
-  return ZURI_DATA.listings.filter((listing) => listing.city === city);
-}
-
-function categoriesForCity(city = currentCityName()) {
-  const listingCategories = new Set(
-    cityListings(city)
-      .filter((listing) => listing.category !== "Ask ZURI")
-      .map((listing) => listing.category)
-  );
-
-  return experienceCategories.filter((category) => listingCategories.has(category));
-}
-
-function areasForCity(city = currentCityName()) {
-  return [...new Set(
-    cityListings(city)
-      .filter((listing) => listing.category !== "Ask ZURI")
-      .map((listing) => listing.area)
-  )].sort();
-}
-
-function getListingImage(listing) {
-  return listing.imageUrl || categoryImages[listing.category] || cityImages[listing.city] || categoryImages.Tours;
-}
-
-function getLocationInfo(listing) {
-  const override = locationOverrides[listing.id];
-  const label = override?.label || `${listing.area}, ${listing.city}`;
-  const query = override?.query || `${listing.title} ${listing.area} ${listing.city} ${listing.country}`;
-  const encodedQuery = encodeURIComponent(query);
-
-  return {
-    label,
-    googleUrl: `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`,
-    appleUrl: `https://maps.apple.com/?q=${encodedQuery}`
-  };
-}
-
-function openMap(event) {
-  event.stopPropagation();
-}
-
-function addOptions(select, options, placeholder, selectedValue = "") {
-  if (!select) {
-    return;
+  if(d.day){toggle(day,d.day);dialog.close();render();persist()}
+  if(b.id==='reset'){city.value=query.value='';category='All';navigate('Explore');$('#categories').scrollLeft=0}
+  if(b.id==='generate')plan()
+  if(b.id==='apply'){
+    const routes=[['coffee','art','skyline'],['woods','market','coffee'],['produce','food','lake']]
+    day.splice(0,day.length,...routes[$('#route').selectedIndex]);dialog.close();render();persist()
   }
-
-  select.innerHTML = "";
-  const defaultOption = document.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = placeholder;
-  select.append(defaultOption);
-
-  options.forEach((option) => {
-    const node = document.createElement("option");
-    const label = typeof option === "string" ? option : option.name;
-    node.value = label;
-    node.textContent = label;
-    if (label === selectedValue) {
-      node.selected = true;
-    }
-    select.append(node);
-  });
-}
-
-function listingMatches(listing) {
-  const searchText = [
-    listing.title,
-    listing.area,
-    listing.category,
-    getLocationInfo(listing).label,
-    listing.shortDescription,
-    listing.longDescription,
-    ...listing.tags
-  ].join(" ").toLowerCase();
-
-  const searchMatches = !state.search || searchText.includes(state.search.toLowerCase());
-  const cityMatches = listing.city === state.city;
-  const areaMatches = !state.area || listing.area === state.area;
-  const categoryMatches = !state.category || listing.category === state.category;
-  const moodMatches = !state.mood || listing.mood.includes(state.mood);
-
-  return cityMatches && areaMatches && categoryMatches && moodMatches && searchMatches;
-}
-
-function getFilteredListings() {
-  if (typeof ZURI_DATA === "undefined") {
-    return [];
-  }
-
-  return ZURI_DATA.listings.filter(listingMatches);
-}
-
-function renderActiveFilters() {
-  if (!elements.activeFilters) {
-    return;
-  }
-
-  const filters = [
-    ["City", state.city],
-    ["Area", state.area],
-    ["Category", state.category],
-    ["Mood", state.mood],
-    ["Search", state.search]
-  ].filter((filter) => filter[1]);
-
-  elements.activeFilters.innerHTML = "";
-  filters.forEach(([label, value]) => {
-    const pill = document.createElement("span");
-    pill.className = "filter-pill";
-    pill.textContent = `${label}: ${value}`;
-    elements.activeFilters.append(pill);
-  });
-}
-
-function renderCategoryChips() {
-  if (!elements.categoryChips) {
-    return;
-  }
-
-  elements.categoryChips.innerHTML = "";
-  categoriesForCity().forEach((category) => {
-    const chip = document.createElement("button");
-    chip.className = `category-chip${state.category === category ? " is-active" : ""}`;
-    chip.type = "button";
-    chip.textContent = category;
-    chip.addEventListener("click", () => {
-      state.category = state.category === category ? "" : category;
-      if (elements.categoryFilter) {
-        elements.categoryFilter.value = state.category;
-      }
-      renderListings();
-      elements.listingGrid.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    elements.categoryChips.append(chip);
-  });
-}
-
-function renderListings() {
-  if (!elements.resultCount || !elements.emptyState || !elements.listingGrid) {
-    return;
-  }
-
-  const listings = getFilteredListings();
-  elements.resultCount.textContent = `${listings.length} ${listings.length === 1 ? "result" : "results"}`;
-  elements.emptyState.hidden = listings.length > 0;
-  elements.listingGrid.innerHTML = "";
-
-  listings.forEach((listing) => {
-    const location = getLocationInfo(listing);
-    const card = document.createElement("article");
-    card.className = "listing-card";
-    card.innerHTML = `
-      <button class="listing-card-main" type="button" aria-label="View ${listing.title} details">
-        <img class="listing-photo" src="${getListingImage(listing)}" alt="${listing.category} experience preview for ${listing.title}">
-        <span class="card-body">
-          <span class="card-topline">${listing.category} / ${listing.area}</span>
-          <h3>${listing.title}</h3>
-          <span class="card-location">Map anchor: ${location.label}</span>
-          <p>${listing.shortDescription}</p>
-          <span class="card-footer">
-            <span>${listing.priceLevel}</span>
-            <span>${listing.estimatedDuration}</span>
-          </span>
-          <span class="card-cta">
-            <span>${listing.ctaLabel || "View experience"}</span>
-            <span aria-hidden="true">View details</span>
-          </span>
-        </span>
-      </button>
-      <span class="map-actions" aria-label="Open ${location.label} in maps">
-        <a href="${location.googleUrl}" target="_blank" rel="noopener" aria-label="Open ${location.label} in Google Maps">Google Maps</a>
-        <a href="${location.appleUrl}" target="_blank" rel="noopener" aria-label="Open ${location.label} in Apple Maps">Apple Maps</a>
-      </span>
-    `;
-    card.querySelector(".listing-card-main").addEventListener("click", () => openDetail(listing.id));
-    card.querySelectorAll(".map-actions a").forEach((link) => link.addEventListener("click", openMap));
-    elements.listingGrid.append(card);
-  });
-
-  renderActiveFilters();
-  renderCategoryChips();
-}
-
-function openDetail(listingId) {
-  if (typeof ZURI_DATA === "undefined" || !elements.detailPanel) {
-    return;
-  }
-
-  const listing = ZURI_DATA.listings.find((item) => item.id === listingId);
-  if (!listing) {
-    return;
-  }
-
-  const location = getLocationInfo(listing);
-  elements.detailMeta.textContent = `${listing.category} / ${listing.area}`;
-  elements.detailTitle.textContent = listing.title;
-  elements.detailDescription.textContent = listing.longDescription;
-  elements.detailBestFor.textContent = listing.bestFor;
-  elements.detailDuration.textContent = listing.estimatedDuration;
-  elements.detailPrice.textContent = listing.priceLevel;
-  elements.detailTrust.textContent = listing.trustSignal;
-  elements.detailWhy.textContent = listing.whyZuriRecommendsIt;
-  elements.detailCta.textContent = listing.ctaLabel || "Ask ZURI";
-
-  elements.detailTags.innerHTML = "";
-  listing.tags.forEach((tag) => {
-    const node = document.createElement("span");
-    node.className = "tag";
-    node.textContent = tag;
-    elements.detailTags.append(node);
-  });
-
-  const existingLocation = elements.detailPanel.querySelector(".detail-location");
-  if (existingLocation) {
-    existingLocation.remove();
-  }
-
-  const locationBlock = document.createElement("div");
-  locationBlock.className = "detail-location";
-  locationBlock.innerHTML = `
-    <strong>Location</strong>
-    <span>${location.label}</span>
-    <div class="map-actions">
-      <a href="${location.googleUrl}" target="_blank" rel="noopener">Open in Google Maps</a>
-      <a href="${location.appleUrl}" target="_blank" rel="noopener">Open in Apple Maps</a>
-    </div>
-    <small>Prototype note: routes and concierge concepts use a map anchor, while named venues use their real-world place search.</small>
-  `;
-  elements.detailTags.before(locationBlock);
-
-  elements.detailPanel.classList.add("is-open");
-  elements.detailPanel.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeDetail() {
-  if (!elements.detailPanel) {
-    return;
-  }
-
-  elements.detailPanel.classList.remove("is-open");
-  elements.detailPanel.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-function clearFilters() {
-  state.area = "";
-  state.category = "";
-  state.mood = "";
-  state.search = "";
-  if (elements.areaFilter) elements.areaFilter.value = "";
-  if (elements.categoryFilter) elements.categoryFilter.value = "";
-  if (elements.moodFilter) elements.moodFilter.value = "";
-  if (elements.searchInput) elements.searchInput.value = "";
-  renderListings();
-}
-
-function uniqueByCategory(listings) {
-  const chosen = [];
-  const categories = new Set();
-
-  listings.forEach((listing) => {
-    if (chosen.length < 3 && !categories.has(listing.category)) {
-      chosen.push(listing);
-      categories.add(listing.category);
-    }
-  });
-
-  listings.forEach((listing) => {
-    if (chosen.length < 3 && !chosen.includes(listing)) {
-      chosen.push(listing);
-    }
-  });
-
-  return chosen;
-}
-
-function scoreListing(listing, preferences) {
-  let score = 0;
-
-  if (listing.mood.includes(preferences.mood)) score += 4;
-  if (preferences.area && listing.area === preferences.area) score += 3;
-  if (listing.priceLevel === preferences.budget) score += 2;
-  if (preferences.note && searchableText(listing).includes(preferences.note.toLowerCase())) score += 2;
-  if (["Food", "Coffee", "Outdoor/Nature", "Culture", "Date Night", "Events"].includes(listing.category)) score += 1;
-  if (listing.category === "Ask ZURI") score -= 4;
-
-  return score;
-}
-
-function searchableText(listing) {
-  return [
-    listing.title,
-    listing.area,
-    listing.category,
-    listing.shortDescription,
-    listing.longDescription,
-    listing.bestFor,
-    ...listing.tags
-  ].join(" ").toLowerCase();
-}
-
-function buildItinerary(preferences) {
-  if (typeof ZURI_DATA === "undefined") {
-    return { stops: [], usedFallback: true };
-  }
-
-  const currentListings = ZURI_DATA.listings.filter((listing) => {
-    return listing.city === currentCityName() && listing.category !== "Ask ZURI";
-  });
-
-  const exactMatches = currentListings.filter((listing) => {
-    const moodMatch = listing.mood.includes(preferences.mood);
-    const areaMatch = !preferences.area || listing.area === preferences.area;
-    const budgetMatch = listing.priceLevel === preferences.budget;
-    return moodMatch && areaMatch && budgetMatch;
-  });
-
-  const rankedMatches = [...currentListings].sort((first, second) => {
-    return scoreListing(second, preferences) - scoreListing(first, preferences);
-  });
-
-  const combined = [...exactMatches, ...rankedMatches].filter((listing, index, array) => {
-    return array.findIndex((item) => item.id === listing.id) === index;
-  });
-
-  return {
-    stops: uniqueByCategory(combined),
-    usedFallback: exactMatches.length < 3
-  };
-}
-
-function movementNote(transport, area) {
-  const areaPhrase = area ? ` near ${area}` : " around the selected stops";
-  const city = currentCityName();
-  const rwandaCities = ["Kigali", "Rwamagana"];
-  const notes = {
-    walking: `This is planned as a tight route${areaPhrase}. If a stop sits outside a comfortable walk, swap in a nearby card or use a short ride.`,
-    rideshare: "Use short rides or trusted driver support between neighborhoods so the plan stays relaxed and weather-proof.",
-    transit: "Check live local transit or shared transport options before committing; the prototype does not read schedules or availability.",
-    driving: "Driving gives you the most flexible version of this plan. Build in a few minutes for parking, pickup coordination, and event traffic."
-  };
-
-  if (rwandaCities.includes(city)) {
-    notes.walking = `This is planned as a tight route${areaPhrase}. ${city} can involve hills, heat, or spread-out stops, so use trusted driver support when needed.`;
-    notes.rideshare = "Use short rides or trusted driver support between areas so the plan stays relaxed and weather-proof.";
-    notes.transit = `Check live local transport options before committing; the prototype does not read ${city} schedules or availability.`;
-    notes.driving = `Driving or private driver support gives the most flexible ${city} version. Build in time for roads, traffic, and pickup coordination.`;
-  }
-
-  return notes[transport] || notes.rideshare;
-}
-
-function budgetNote(budget, usedFallback) {
-  const labels = {
-    "$": "This keeps the day light: free or lower-cost anchors first, with spending mostly on food, coffee, or transit.",
-    "$$": `This is a comfortable ${currentCityName()} plan: expect a mix of casual paid stops and flexible food or drink spending.`,
-    "$$$": "This leans premium: reservations, tickets, wellness, hotel, or polished dinner stops may raise the total."
-  };
-  const fallback = usedFallback ? " A few picks are close matches because the exact filter set had fewer than three options." : "";
-  return `${labels[budget]}${fallback}`;
-}
-
-function renderItinerary(event) {
-  event.preventDefault();
-
-  if (!elements.itineraryOutput) {
-    return;
-  }
-
-  const preferences = {
-    mood: elements.plannerMood.value,
-    budget: elements.plannerBudget.value,
-    time: elements.plannerTime.value,
-    transport: elements.plannerTransport.value,
-    area: elements.plannerArea.value,
-    note: elements.plannerNote.value.trim()
-  };
-
-  const itinerary = buildItinerary(preferences);
-  const stopMarkup = itinerary.stops.map((stop, index) => {
-    return `
-      <li class="itinerary-stop">
-        <strong>${index + 1}. ${stop.title}</strong>
-        <span>${stop.area} / ${stop.category} / ${stop.estimatedDuration}</span>
-        <p>${stop.shortDescription}</p>
-      </li>
-    `;
-  }).join("");
-
-  const noteSentence = preferences.note
-    ? ` It also considers your note: "${preferences.note}".`
-    : "";
-
-  elements.itineraryOutput.innerHTML = `
-    <span class="section-kicker">Your ZURI plan</span>
-    <h3>${preferences.time} in ${currentCityName()}: ${preferences.mood.toLowerCase()} and easy to follow.</h3>
-    <ol class="itinerary-list">${stopMarkup}</ol>
-    <div class="itinerary-notes">
-      <div class="note-box">
-        <strong>Movement note</strong>
-        <span>${movementNote(preferences.transport, preferences.area)}</span>
-      </div>
-      <div class="note-box">
-        <strong>Budget note</strong>
-        <span>${budgetNote(preferences.budget, itinerary.usedFallback)}</span>
-      </div>
-      <div class="note-box">
-        <strong>Why it fits</strong>
-        <span>ZURI prioritized ${preferences.mood.toLowerCase()} energy, ${preferences.budget} budget fit, and ${preferences.area || `${currentCityName()}-wide`} options from the curated prototype set.${noteSentence}</span>
-      </div>
-      <div class="note-box">
-        <strong>Live concierge disclaimer</strong>
-        <span>This prototype does not check live hours, reservations, traffic, weather, or event availability. A live ZURI concierge would verify those details before you go.</span>
-      </div>
-    </div>
-  `;
-}
-
-function bindEvents() {
-  if (elements.cityFilter) elements.cityFilter.addEventListener("change", (event) => {
-    state.city = event.target.value || document.body.dataset.city || "Kigali";
-    state.area = "";
-    if (elements.areaFilter) addOptions(elements.areaFilter, areasForCity(), "All areas");
-    if (elements.plannerArea) addOptions(elements.plannerArea, areasForCity(), "Any area");
-    renderListings();
-  });
-
-  if (elements.areaFilter) elements.areaFilter.addEventListener("change", (event) => {
-    state.area = event.target.value;
-    renderListings();
-  });
-
-  if (elements.categoryFilter) elements.categoryFilter.addEventListener("change", (event) => {
-    state.category = event.target.value;
-    renderListings();
-  });
-
-  if (elements.moodFilter) elements.moodFilter.addEventListener("change", (event) => {
-    state.mood = event.target.value;
-    renderListings();
-  });
-
-  if (elements.searchInput) elements.searchInput.addEventListener("input", (event) => {
-    state.search = event.target.value.trim();
-    renderListings();
-  });
-
-  if (elements.clearFilters) elements.clearFilters.addEventListener("click", clearFilters);
-  if (elements.plannerForm) elements.plannerForm.addEventListener("submit", renderItinerary);
-
-  document.querySelectorAll("[data-close-detail]").forEach((node) => {
-    node.addEventListener("click", closeDetail);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeDetail();
-    }
-  });
-}
-
-function bindPartnerForm() {
-  if (!elements.partnerForm || !elements.partnerSuccess) {
-    return;
-  }
-
-  elements.partnerForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    elements.partnerSuccess.hidden = false;
-    elements.partnerForm.reset();
-  });
-}
-
-function init() {
-  bindPartnerForm();
-  bindEvents();
-
-  if (typeof ZURI_DATA === "undefined" || !elements.cityFilter || !elements.listingGrid) {
-    return;
-  }
-
-  const market = currentMarketName();
-  const activeCities = ZURI_DATA.cities.filter((city) => {
-    return city.isActive && (!market || city.country === market);
-  });
-  addOptions(elements.cityFilter, activeCities, "Choose a city", currentCityName());
-  addOptions(elements.areaFilter, areasForCity(), "All areas");
-  addOptions(elements.categoryFilter, ZURI_DATA.categories, "All categories");
-  addOptions(elements.moodFilter, ZURI_DATA.moods, "All moods");
-  addOptions(elements.plannerMood, ZURI_DATA.moods, "Choose a mood", "Easy");
-  addOptions(elements.plannerArea, areasForCity(), "Any area");
-  renderListings();
-}
-
-init();
+  if(b.id==='clear'){day.length=0;render();persist()}
+})
+render()
